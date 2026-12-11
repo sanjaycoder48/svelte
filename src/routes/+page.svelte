@@ -1,3 +1,4 @@
-<main class="min-h-screen bg-neutral-950 text-white">
-	<h1>Dashboard</h1>
-</main>
+<script lang="ts">
+	  import LoginForm from "#lib/components/loginform.svelte";
+</script>
+<LoginForm/>
