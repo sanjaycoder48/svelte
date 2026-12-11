@@ -1,56 +1,39 @@
-# sv
+# Svelte Dashboard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A minimal dashboard foundation built with SvelteKit, Svelte 5, TypeScript and Tailwind CSS.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Getting started
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.9.0 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm ci
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Project structure
 
-To create a production version of your app:
+```text
+src/
+  lib/          # Shared application code and assets
+  routes/       # Pages, layouts and global styles
+  app.html      # Application shell
+  app.d.ts      # Application type declarations
+static/         # Public static files
+```
+
+## Development conventions
+
+- Use `#lib/*` for shared library imports.
+- Keep route-specific code in `src/routes`.
+- Add reusable components under `src/lib/components` when needed.
+- Introduce feature modules and state management as requirements emerge.
+- Keep generated files, dependencies and secrets out of version control.
+
+## Quality checks
 
 ```sh
+npm run check
+npm run lint
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Use `npm run format` to format the source and `npm run preview` to preview a production build.
